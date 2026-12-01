@@ -5,7 +5,7 @@
 
 function route() {
   const id = location.hash.slice(1),
-    c = id === "fav" ? favCat() : C.find((x) => x.id === id);
+    c = C.find((x) => x.id === id);
   tabs(id);
   document.body.classList.toggle("full", !!c);
   if (c) return reader(c);

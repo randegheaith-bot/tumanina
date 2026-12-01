@@ -808,30 +808,6 @@ body.full .rd {
   color: var(--ink);
 }
 
-/* ----- المفضلة داخل صفحة الذكر ----- */
-.pc .fv {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: var(--mute);
-}
-.pc .fv.on {
-  color: #c0504d;
-}
-.pc .fv.on svg {
-  fill: currentColor;
-}
-.pc .from {
-  text-align: center;
-  font-size: 13px;
-  color: var(--acc);
-  margin-bottom: 6px;
-}
-
 /* ----- متابعة التقدم ----- */
 .kpis {
   display: grid;
