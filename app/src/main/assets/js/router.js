@@ -5,12 +5,13 @@
 
 function route() {
   const id = location.hash.slice(1),
-    c = C.find((x) => x.id === id);
+    c = id === "fav" ? favCat() : C.find((x) => x.id === id);
   tabs(id);
   document.body.classList.toggle("full", !!c);
   if (c) return reader(c);
   if (id === "tasbih") return tasbih();
   if (id === "settings") return settings();
+  if (id === "progress") return progress();
   home();
 }
 addEventListener("hashchange", route);

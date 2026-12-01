@@ -11,10 +11,21 @@ function reader(c) {
   );
   if (done(c) === c.d.length) cur = 0;
   const N = c.d.length;
+  // مفتاح الذكر في المفضلة: "قسم|رقم"
+  const keyOf = (i) => c.d[i].k || `${c.id}|${i}`;
+  const isFav = (i) => st.fav.includes(keyOf(i));
+  if (!N) {
+    app.innerHTML = `<div class="rd"><div class="rh"><button class="rb" data-go="" aria-label="رجوع">${ico('<path d="m9 6 6 6-6 6"/>')}</button><h3>${c.n}</h3><span style="width:44px"></span></div>
+    <div class="fin" style="margin:auto">لا توجد أذكار مفضلة بعد<br><small style="font-size:16px;color:var(--mute)">اضغط ♡ على أي ذكر لإضافته هنا</small></div></div>`;
+    app.onclick = (e) => {
+      if (e.target.closest("[data-go]")) location.hash = "";
+    };
+    return;
+  }
   app.innerHTML = `<div class="rd">
  <div class="rh"><button class="rb" data-go="" aria-label="رجوع">${ico('<path d="m9 6 6 6-6 6"/>')}</button><h3>${c.n}</h3><button class="rb" id="rs" aria-label="إعادة">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></div>
  <div class="steps" id="steps"></div>
- <div class="sl" id="sl">${c.d.map((x, i) => `<section class="pg" id="p${i}"><div class="pc"><span class="no">${ar(i + 1)} / ${ar(N)}</span><div class="tx">${x.t}</div>${x.n ? `<div class="nt">${x.n}</div>` : ""}</div></section>`).join("")}
+ <div class="sl" id="sl">${c.d.map((x, i) => `<section class="pg" id="p${i}"><div class="pc"><span class="no">${ar(i + 1)} / ${ar(N)}</span><button class="fv ${isFav(i) ? "on" : ""}" data-f="${i}" aria-label="المفضلة">${ico(IC.fav)}</button>${x.from ? `<div class="from">${x.from}</div>` : ""}<div class="tx">${x.t}</div>${x.n ? `<div class="nt">${x.n}</div>` : ""}</div></section>`).join("")}
  <section class="pg" id="p${N}"><div class="fin">تقبّل الله منك<br><small style="font-size:16px;color:var(--mute)">أتممت ${c.n}</small></div></section></div>
  <div class="ctl"><button class="rb" id="nx" aria-label="التالي">${ico('<path d="m15 6-6 6 6 6"/>')}</button>
  <button class="big" id="big"></button>
@@ -35,7 +46,7 @@ function reader(c) {
     const x = c.d[cur],
       ok = p[cur] >= x.c;
     big.classList.toggle("ok", ok);
-    big.innerHTML = `${ringSvg(Math.min(p[cur] / x.c, 1), 48, 4, "rgba(255,255,255,.18)", ok ? "#3d1e4f" : "#e0a96d")}<b>${ok ? "✓" : ar(x.c - p[cur])}</b><small>${ok ? "تمّ" : x.c > 1 ? "متبقٍّ" : "اضغط"}</small>`;
+    big.innerHTML = `${ringSvg(Math.min(p[cur] / x.c, 1), 48, 4, "rgba(255,255,255,.18)", ok ? "#0e3b31" : "#d4b06a")}<b>${ok ? "✓" : ar(x.c - p[cur])}</b><small>${ok ? "تمّ" : x.c > 1 ? "متبقٍّ" : "اضغط"}</small>`;
     save();
   };
   const goTo = (i, sm = true) => {
@@ -75,8 +86,18 @@ function reader(c) {
     }
   };
   app.onclick = (e) => {
-    const t = e.target.closest("[data-go],#rs,#nx,#pv,#big,.pc");
+    const t = e.target.closest("[data-f],[data-go],#rs,#nx,#pv,#big,.pc");
     if (!t) return;
+    // زر القلب: إضافة أو إزالة من المفضلة
+    if (t.dataset.f !== undefined) {
+      const k = keyOf(+t.dataset.f),
+        on = !st.fav.includes(k);
+      st.fav = on ? [...st.fav, k] : st.fav.filter((x) => x !== k);
+      t.classList.toggle("on", on);
+      toast(on ? "أُضيف إلى المفضلة" : "أُزيل من المفضلة");
+      save();
+      return;
+    }
     if (t.dataset.go !== undefined) {
       location.hash = t.dataset.go;
       return;

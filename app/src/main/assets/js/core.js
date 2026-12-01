@@ -24,7 +24,28 @@ st.tz = st.tz || 0;
 st.tw = st.tw || 0;
 st.tt = st.tt ?? 33;
 st.td = st.td || 0;
+st.fav = st.fav || []; // الأذكار المفضلة: "قسم|رقم"
+st.hist = st.hist || {}; // سجل الأيام لصفحة متابعة التقدم
+
+const dayKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// يحدّث سجل اليوم: عدد الأذكار المكتملة، وهل اكتملت أذكار الصباح والمساء
+const logToday = () => {
+  if (typeof C === "undefined") return;
+  const n = C.reduce((a, c) => a + done(c), 0);
+  st.hist[dayKey()] = {
+    n,
+    m: done(C[0]) === C[0].d.length,
+    e: done(C[1]) === C[1].d.length,
+    t: st.td,
+  };
+  const keys = Object.keys(st.hist).sort();
+  while (keys.length > 60) delete st.hist[keys.shift()];
+};
+
 const save = () => {
+  logToday();
   try {
     localStorage.setItem(K, JSON.stringify(st));
   } catch (e) {}
@@ -69,6 +90,16 @@ const IC = {
   distress: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
   misc: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
 };
+// أيقونات إضافية للمربعات في الصفحة الرئيسية
+IC.tasbih =
+  '<circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="3.5" r="1.4"/><circle cx="5.5" cy="10" r="1.4"/><circle cx="18.5" cy="10" r="1.4"/><circle cx="7.4" cy="5.4" r="1.4"/><circle cx="16.6" cy="5.4" r="1.4"/><path d="M12 16.5v2.5m-2 3 2-3 2 3"/>';
+IC.fav = '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>';
+IC.progress = '<path d="M4 20h16M6 16v-3M10 16v-6M14 16v-4M18 16V7M5 10l5-4 4 3 6-5"/>';
+IC.misc =
+  '<path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/>';
+IC.distress =
+  '<path d="M8 21v-6l-2-3V6a1.5 1.5 0 0 1 3 0v5M16 21v-6l2-3V6a1.5 1.5 0 0 0-3 0v5M9 11l1 2M15 11l-1 2"/>';
+
 const CHEV = '<path d="m15 6-6 6 6 6"/>';
 const ringSvg = (p, r, w, bg, fg) => {
   const L = 2 * Math.PI * r,
@@ -84,10 +115,27 @@ try {
   }).format(new Date());
 } catch (e) {}
 
+// قسم المفضلة يُبنى من الأذكار التي اختارها المستخدم
+function favCat() {
+  const d = st.fav
+    .map((k) => {
+      const [cid, i] = k.split("|"),
+        c = C.find((x) => x.id === cid);
+      return c && c.d[+i] ? { ...c.d[+i], k, from: c.n } : null;
+    })
+    .filter(Boolean);
+  if (!st.p.fav || st.p.fav.length !== d.length) st.p.fav = d.map(() => 0);
+  return { id: "fav", n: "الأذكار المفضلة", s: "ما اخترته", d };
+}
+
 function tabs(id) {
   ["home", "tasbih", "settings"].forEach((t) =>
     document
       .getElementById("t-" + t)
-      .classList.toggle("on", (id || "home") === t || (t === "home" && C.some((c) => c.id === id))),
+      .classList.toggle(
+        "on",
+        (id || "home") === t ||
+          (t === "home" && (C.some((c) => c.id === id) || id === "fav" || id === "progress")),
+      ),
   );
 }

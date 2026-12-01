@@ -22,15 +22,15 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         // لون شريط الحالة وشريط التنقّل بلون التطبيق
-        window.statusBarColor = Color.parseColor("#3D1E4F")
-        window.navigationBarColor = Color.parseColor("#3D1E4F")
+        window.statusBarColor = Color.parseColor("#0E3B31")
+        window.navigationBarColor = Color.parseColor("#0E3B31")
 
         web = WebView(this).apply {
             settings.javaScriptEnabled = true      // تشغيل العدّاد والمسبحة
             settings.domStorageEnabled = true      // حفظ التقدّم والإعدادات
             settings.allowFileAccess = true
             settings.textZoom = 100                // لا يتأثر بحجم خط النظام
-            setBackgroundColor(Color.parseColor("#F7F3F8"))
+            setBackgroundColor(Color.parseColor("#F8F3E8"))
             webChromeClient = WebChromeClient()
             webViewClient = object : WebViewClient() {
                 // أي رابط خارجي لا يُفتح داخل التطبيق

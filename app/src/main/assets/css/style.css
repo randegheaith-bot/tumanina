@@ -1,7 +1,7 @@
 /* VOICE: هادئ وخاشع، كتطبيق جوال مُتقن
    IDEA: كتيّب أذكار تقلّب صفحاته بإصبعك، ومسبحة حقيقية من ٣٣ حبة
    PICTURE: بطاقة الوقت بحلقة تقدّم، صفحات ذكر تُسحب جانبياً، ومسبحة دائرية بشرّابة
-   COLOUR and TYPE: بنفسجي عميق + ذهبي وردي، أرضية لؤلؤية؛ أميري للنص و Plex Arabic للواجهة
+   COLOUR and TYPE: أخضر زمردي داكن + ذهبي، أرضية كريمية؛ أميري للنص و Plex Arabic للواجهة
    LAYOUT: شريط تبويب سفلي، قائمة صفوف بأيقونات، قارئ بصفحة واحدة لكل ذكر وزر عدّ دائري كبير */
 :root {
   color-scheme: light;
@@ -9,9 +9,9 @@
   --card: var(--ld1);
   --ink: var(--ld2);
   --mute: var(--ld3);
-  --pri: #3d1e4f;
+  --pri: #0e3b31;
   --pri2: var(--ld4);
-  --acc: #e0a96d;
+  --acc: #d4b06a;
   --line: var(--ld5);
   --sh: var(--ld6);
   --fs: 24px;
@@ -103,9 +103,9 @@ svg.i {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #5b2d74, #2a1238);
+  background: linear-gradient(160deg, #1b5e4b, #0a2e26);
   color: #fff;
-  box-shadow: 0 10px 22px -8px rgba(61, 30, 79, 0.8);
+  box-shadow: 0 10px 22px -8px rgba(14, 59, 49, 0.8);
   border: 4px solid var(--bg);
   justify-content: center;
 }
@@ -138,7 +138,7 @@ svg.i {
 .hero {
   margin: 14px 14px 6px;
   border-radius: 28px;
-  background: linear-gradient(150deg, #5b2d74, #2a1238 70%);
+  background: linear-gradient(150deg, #1b5e4b, #0a2e26 70%);
   color: #fff;
   padding: 20px;
   display: grid;
@@ -177,7 +177,7 @@ svg.i {
 }
 .hero .cta {
   background: var(--acc);
-  color: #2a1238;
+  color: #0a2e26;
   font-weight: 700;
   border-radius: 999px;
   padding: 10px 20px;
@@ -386,7 +386,7 @@ svg.i {
   right: 50%;
   transform: translateX(50%);
   background: var(--acc);
-  color: #2a1238;
+  color: #0a2e26;
   font-weight: 700;
   font-size: 13px;
   border-radius: 999px;
@@ -426,9 +426,9 @@ svg.i {
   width: 104px;
   height: 104px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #5b2d74, #2a1238);
+  background: linear-gradient(160deg, #1b5e4b, #0a2e26);
   color: #fff;
-  box-shadow: 0 14px 26px -10px rgba(61, 30, 79, 0.8);
+  box-shadow: 0 14px 26px -10px rgba(14, 59, 49, 0.8);
   transition: transform 0.08s;
 }
 .big:active {
@@ -455,7 +455,7 @@ svg.i {
 }
 .big.ok {
   background: var(--acc);
-  color: #2a1238;
+  color: #0a2e26;
 }
 .fin {
   text-align: center;
@@ -652,36 +652,251 @@ body.full .rd {
 }
 
 :root {
-  --ld0: #f7f3f8;
-  --ld1: #ffffff;
-  --ld2: #2a1735;
-  --ld3: #7a6585;
-  --ld4: #5b2d74;
-  --ld5: #ece3ef;
-  --ld6: 0 8px 24px -14px rgba(61, 30, 79, 0.45);
-  --ld7: #f3eaf6;
+  --ld0: #f8f3e8;
+  --ld1: #fffdf8;
+  --ld2: #1d2b25;
+  --ld3: #6b7a71;
+  --ld4: #1b5e4b;
+  --ld5: #ebe3d2;
+  --ld6: 0 8px 24px -14px rgba(14, 59, 49, 0.45);
+  --ld7: #f1ead9;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) {
-    --ld0: #140c19;
-    --ld1: #21152a;
-    --ld2: #f1e8f4;
-    --ld3: #b9a6c2;
-    --ld4: #d7a8ef;
-    --ld5: #33233d;
+    --ld0: #0b1a15;
+    --ld1: #12261f;
+    --ld2: #eef3ee;
+    --ld3: #a9bdb2;
+    --ld4: #e2c98a;
+    --ld5: #23392f;
     --ld6: 0 8px 24px -14px rgba(0, 0, 0, 0.7);
-    --ld7: #2c1d36;
+    --ld7: #183229;
     color-scheme: dark;
   }
 }
 :root[data-mode="dark"] {
-  --ld0: #140c19;
-  --ld1: #21152a;
-  --ld2: #f1e8f4;
-  --ld3: #b9a6c2;
-  --ld4: #d7a8ef;
-  --ld5: #33233d;
+  --ld0: #0b1a15;
+  --ld1: #12261f;
+  --ld2: #eef3ee;
+  --ld3: #a9bdb2;
+  --ld4: #e2c98a;
+  --ld5: #23392f;
   --ld6: 0 8px 24px -14px rgba(0, 0, 0, 0.7);
-  --ld7: #2c1d36;
+  --ld7: #183229;
   color-scheme: dark;
+}
+
+/* ----- الشعار في الصفحة الرئيسية ----- */
+.brand {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: calc(env(safe-area-inset-top) + 34px) 18px 30px;
+  background: linear-gradient(180deg, var(--ld7), var(--bg));
+}
+.brand .sky {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 90px;
+  color: var(--pri2);
+  opacity: 0.06;
+}
+.brand .branch {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 110px;
+  height: 110px;
+  color: #5f8f5a;
+  opacity: 0.7;
+}
+.brand h1 {
+  position: relative;
+  margin: 0;
+  font:
+    700 52px/1.1 "Amiri",
+    serif;
+  color: var(--pri2);
+}
+.flour {
+  position: relative;
+  width: 150px;
+  height: 2px;
+  margin: 6px auto 10px;
+  background: linear-gradient(90deg, transparent, var(--acc), transparent);
+}
+.flour::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--acc);
+  transform: translateX(-50%) rotate(45deg);
+}
+.brand .tag {
+  position: relative;
+  margin: 0;
+  font:
+    400 18px/1.4 "Amiri",
+    serif;
+  color: var(--ink);
+}
+.brand .date {
+  position: relative;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* ----- مربعات الأقسام ----- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 12px;
+  padding: 0 16px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.tile .sq {
+  position: relative;
+  width: 100%;
+  max-width: 104px;
+  aspect-ratio: 1;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 25%, #1f6a53, #0e3b31 70%);
+  box-shadow:
+    var(--sh),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.12s;
+}
+.tile:active .sq {
+  transform: scale(0.95);
+}
+.tile .sq svg {
+  width: 46%;
+  height: 46%;
+  stroke: #ecd49a;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px rgba(236, 212, 154, 0.35));
+}
+.tile .ok {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #0a2e26;
+  font: 700 13px/24px sans-serif;
+  font-style: normal;
+}
+.tile b {
+  font:
+    700 15px/1.3 "Amiri",
+    serif;
+  color: var(--ink);
+}
+
+/* ----- المفضلة داخل صفحة الذكر ----- */
+.pc .fv {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+}
+.pc .fv.on {
+  color: #c0504d;
+}
+.pc .fv.on svg {
+  fill: currentColor;
+}
+.pc .from {
+  text-align: center;
+  font-size: 13px;
+  color: var(--acc);
+  margin-bottom: 6px;
+}
+
+/* ----- متابعة التقدم ----- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpis div {
+  background: radial-gradient(circle at 35% 25%, #1f6a53, #0e3b31 70%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: var(--sh);
+}
+.kpis b {
+  display: block;
+  font: 700 28px/1.1 "IBM Plex Sans Arabic";
+  color: #ecd49a;
+}
+.kpis span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.chart {
+  padding: 16px;
+}
+.chart .ct {
+  font:
+    700 18px/1.3 "Amiri",
+    serif;
+  margin-bottom: 12px;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  height: 200px;
+  align-items: end;
+}
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+.bar i {
+  width: 70%;
+  min-height: 4px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--acc), #1b5e4b);
+}
+.bar em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mute);
+}
+.bar span {
+  font-size: 12px;
+  color: var(--ink);
+}
+.bar small {
+  font-size: 11px;
+  color: var(--acc);
+  letter-spacing: 2px;
 }

@@ -24,13 +24,13 @@ function tasbih() {
   app.innerHTML = `<div class="tb"><h3>المسبحة <button class="rb" id="rs" aria-label="تصفير">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></h3>
  <div class="pick">${TS.map((w, i) => `<button data-w="${i}" class="${i === st.tw ? "on" : ""}">${w}</button>`).join("")}</div>
  <div class="mb" id="mb" role="button" aria-label="اضغط للتسبيح"><svg viewBox="-190 -180 380 420">
-  <defs><radialGradient id="bp" cx=".35" cy=".3"><stop offset="0" stop-color="#a874c4"/><stop offset=".6" stop-color="#4f2766"/><stop offset="1" stop-color="#22102c"/></radialGradient>
-  <radialGradient id="bg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1d6"/><stop offset=".55" stop-color="#e0a96d"/><stop offset="1" stop-color="#94612b"/></radialGradient></defs>
+  <defs><radialGradient id="bp" cx=".35" cy=".3"><stop offset="0" stop-color="#4fae8c"/><stop offset=".6" stop-color="#14513f"/><stop offset="1" stop-color="#06241d"/></radialGradient>
+  <radialGradient id="bg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1d6"/><stop offset=".55" stop-color="#d4b06a"/><stop offset="1" stop-color="#94612b"/></radialGradient></defs>
   <circle r="${R}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".5"/>
   <path d="M-12 ${R + 4} L0 ${R + 40} L12 ${R + 4}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".5"/>
   ${pos.map(([x, y], k) => `<circle class="bd" id="b${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k === 10 || k === 21 ? 12 : 10.5}" fill="url(#bp)"/>`).join("")}
   <ellipse cx="0" cy="${R + 52}" rx="11" ry="17" fill="url(#bg)"/>
-  <g stroke="#e0a96d" stroke-width="2" stroke-linecap="round">${[-8, -4, 0, 4, 8].map((d) => `<path d="M${d / 2} ${R + 68} Q${d * 1.6} ${R + 92} ${d * 2} ${R + 112}"/>`).join("")}</g>
+  <g stroke="#d4b06a" stroke-width="2" stroke-linecap="round">${[-8, -4, 0, 4, 8].map((d) => `<path d="M${d / 2} ${R + 68} Q${d * 1.6} ${R + 92} ${d * 2} ${R + 112}"/>`).join("")}</g>
   <text id="tn" y="8" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="68" fill="var(--ink)"></text>
   <text id="tw" y="52" text-anchor="middle" font-family="Amiri" font-size="22" fill="var(--pri2)"></text>
   <text id="tr" y="-58" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="14" fill="var(--mute)"></text>
