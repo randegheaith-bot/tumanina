@@ -1,409 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3d1e4f">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="طُمأنينة">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<title>طُمأنينة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: هادئ وخاشع، كتطبيق جوال مُتقن
-   IDEA: كتيّب أذكار تقلّب صفحاته بإصبعك، ومسبحة حقيقية من ٣٣ حبة
-   PICTURE: بطاقة الوقت بحلقة تقدّم، صفحات ذكر تُسحب جانبياً، ومسبحة دائرية بشرّابة
-   COLOUR and TYPE: بنفسجي عميق + ذهبي وردي، أرضية لؤلؤية؛ أميري للنص و Plex Arabic للواجهة
-   LAYOUT: شريط تبويب سفلي، قائمة صفوف بأيقونات، قارئ بصفحة واحدة لكل ذكر وزر عدّ دائري كبير */
-:root{color-scheme:light;
---bg:var(--ld0);--card:var(--ld1);--ink:var(--ld2);
---mute:var(--ld3);--pri:#3d1e4f;--pri2:var(--ld4);--acc:#e0a96d;--line:var(--ld5);
---sh:var(--ld6);--fs:24px;--tab:calc(68px + env(safe-area-inset-bottom))}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#app{max-width:560px;margin:auto;min-height:100%;padding-bottom:var(--tab)}
-
-/* ----- tab bar ----- */
-.tabs{position:fixed;inset:auto 0 0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:6px 10px env(safe-area-inset-bottom);display:flex;justify-content:center}
-.tabs .w{display:flex;width:100%;max-width:560px}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-size:12px;color:var(--mute);border-radius:14px}
-.tabs button.on{color:var(--pri2)}
-.tabs button.on svg{stroke:var(--acc)}
-.tabs .mid{position:relative;top:-22px;flex:none;width:68px;height:68px;border-radius:50%;background:linear-gradient(160deg,#5b2d74,#2a1238);color:#fff;box-shadow:0 10px 22px -8px rgba(61,30,79,.8);border:4px solid var(--bg);justify-content:center}
-.tabs .mid svg{width:30px;height:30px;stroke:var(--acc)}
-
-/* ----- home ----- */
-.hello{padding:calc(env(safe-area-inset-top) + 20px) 18px 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.hello h1{margin:0;font:700 30px/1.15 "Amiri",serif;color:var(--pri2)}
-.hello p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.hero{margin:14px 14px 6px;border-radius:28px;background:linear-gradient(150deg,#5b2d74,#2a1238 70%);color:#fff;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--sh)}
-.hero .art{position:absolute;inset:0;opacity:.5;pointer-events:none}
-.hero>div,.hero>.ring{position:relative}
-.hero small{color:var(--acc);font-weight:700;font-size:13px}
-.hero h2{margin:4px 0 6px;font:700 28px/1.2 "Amiri",serif}
-.hero p{margin:0 0 14px;font-size:14px;opacity:.8}
-.hero .cta{background:var(--acc);color:#2a1238;font-weight:700;border-radius:999px;padding:10px 20px;min-height:44px}
-.ring{position:relative;width:112px;height:112px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px/1 "IBM Plex Sans Arabic"}
-.quick{display:flex;gap:10px;overflow-x:auto;padding:14px 14px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.quick::-webkit-scrollbar{display:none}
-.quick button{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;font-size:12px;color:var(--mute)}
-.quick span{width:60px;height:60px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--pri2);box-shadow:var(--sh)}
-.sec{margin:18px 18px 8px;font:700 20px/1.2 "Amiri",serif;color:var(--ink)}
-.list{margin:0 14px;background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--sh)}
-.li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);min-height:68px}
-.li:last-child{border-bottom:0}
-.li .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--ld7);color:var(--pri2)}
-.li .t{flex:1}.li .t b{display:block;font-size:16px}.li .t small{color:var(--mute);font-size:13px}
-.mini{flex:none;width:34px;height:34px}.mini svg{width:100%;height:100%;transform:rotate(-90deg)}
-.li .ch{color:var(--mute);transform:scaleX(-1)}
-.foot{color:var(--mute);font-size:12px;text-align:center;margin:22px 20px 10px}
-
-/* ----- reader ----- */
-.rd{display:flex;flex-direction:column;height:100dvh;padding-bottom:var(--tab)}
-.rh{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 6px}
-.rh h3{flex:1;margin:0;font:700 22px/1.2 "Amiri",serif;text-align:center;color:var(--pri2)}
-.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
-.steps{display:flex;gap:3px;padding:4px 16px 0}
-.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
-.steps i.d{background:var(--acc)}.steps i.c{background:var(--pri2)}
-.sl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-.sl::-webkit-scrollbar{display:none}
-.pg{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;padding:14px 16px;display:flex}
-.pc{margin:auto;width:100%;background:var(--card);border-radius:26px;border:1px solid var(--line);box-shadow:var(--sh);padding:26px 20px 20px;position:relative}
-.pc .no{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--acc);color:#2a1238;font-weight:700;font-size:13px;border-radius:999px;padding:3px 14px}
-.pc .tx{font:400 var(--fs)/2 "Amiri",serif;white-space:pre-line;text-align:center}
-.pc .nt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mute);text-align:center}
-.pg.done .pc{opacity:.55}
-.ctl{display:flex;align-items:center;justify-content:center;gap:22px;padding:8px 16px 12px}
-.ctl .rb{width:52px;height:52px}
-.big{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(160deg,#5b2d74,#2a1238);color:#fff;box-shadow:0 14px 26px -10px rgba(61,30,79,.8);transition:transform .08s}
-.big:active{transform:scale(.94)}
-.big svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.big b{position:relative;display:block;font:700 30px/1 "IBM Plex Sans Arabic"}
-.big small{position:relative;display:block;font-size:12px;opacity:.8;margin-top:4px}
-.big.ok{background:var(--acc);color:#2a1238}
-.fin{text-align:center;padding:40px 20px;font:700 26px/1.6 "Amiri",serif;color:var(--pri2)}
-
-/* ----- misbaha ----- */
-.tb{display:flex;flex-direction:column;min-height:calc(100dvh - var(--tab));padding:calc(env(safe-area-inset-top) + 14px) 0 10px}
-.tb h3{margin:0 18px;font:700 24px/1.2 "Amiri",serif;color:var(--pri2);display:flex;justify-content:space-between;align-items:center}
-.pick{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
-.pick::-webkit-scrollbar{display:none}
-.pick button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:44px;font-family:"Amiri",serif;font-size:17px}
-.pick button.on{background:var(--pri);color:var(--acc);border-color:var(--pri)}
-.mb{flex:1;display:grid;place-items:center;padding:6px 10px;cursor:pointer;user-select:none;touch-action:manipulation}
-.mb svg{width:min(88vw,400px);height:auto;overflow:visible}
-.bd{transform-box:fill-box;transform-origin:center;transition:fill .2s}
-.bd.hit{animation:pop .3s}
-@keyframes pop{50%{transform:scale(1.35)}}
-.tg{display:flex;justify-content:center;gap:8px;padding:4px 16px}
-.tg button{min-width:58px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700}
-.tg button.on{border-color:var(--acc);color:var(--pri2);box-shadow:inset 0 0 0 1px var(--acc)}
-.stat{display:flex;justify-content:center;gap:28px;color:var(--mute);font-size:13px;padding:8px}
-.stat b{display:block;color:var(--ink);font-size:18px;text-align:center}
-
-/* ----- settings ----- */
-.set{padding:calc(env(safe-area-inset-top) + 20px) 14px 20px}
-.set h1{margin:0 4px 14px;font:700 30px/1.15 "Amiri",serif;color:var(--pri2)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .b{display:flex;gap:6px}
-.row button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
-.row button.on{background:var(--pri);color:var(--acc);border-color:var(--pri)}
-.prev{margin:14px 0;padding:18px;text-align:center;font:400 var(--fs)/2 "Amiri",serif}
-
-body.full .tabs{display:none}body.full #app{padding-bottom:0}body.full .rd{padding-bottom:env(safe-area-inset-bottom)}
-.toast{position:fixed;bottom:calc(var(--tab) + 16px);left:50%;transform:translateX(-50%);background:var(--pri);color:var(--acc);padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
-.toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-:root{--ld0:#f7f3f8;--ld1:#ffffff;--ld2:#2a1735;--ld3:#7a6585;--ld4:#5b2d74;--ld5:#ece3ef;--ld6:0 8px 24px -14px rgba(61,30,79,.45);--ld7:#f3eaf6}
-@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--ld0:#140c19;--ld1:#21152a;--ld2:#f1e8f4;--ld3:#b9a6c2;--ld4:#d7a8ef;--ld5:#33233d;--ld6:0 8px 24px -14px rgba(0,0,0,.7);--ld7:#2c1d36;color-scheme:dark}}
-:root[data-mode=dark]{--ld0:#140c19;--ld1:#21152a;--ld2:#f1e8f4;--ld3:#b9a6c2;--ld4:#d7a8ef;--ld5:#33233d;--ld6:0 8px 24px -14px rgba(0,0,0,.7);--ld7:#2c1d36;color-scheme:dark}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<nav class="tabs"><div class="w">
- <button data-tab="" id="t-home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</button>
- <button data-tab="tasbih" class="mid" id="t-tasbih" aria-label="المسبحة"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="4" r="1.6" fill="currentColor"/><circle cx="6" cy="10" r="1.6" fill="currentColor"/><circle cx="18" cy="10" r="1.6" fill="currentColor"/><path d="M12 16v3m-2 3 2-3 2 3"/></svg></button>
- <button data-tab="settings" id="t-settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>الإعدادات</button>
-</div></nav>
-<div class="toast" id="toast"></div>
-<script>
-{
-const K="ع";
-const AK="اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ";
-const BS="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n";
-const IKH=BS+"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ";
-const FAL=BS+"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ";
-const NAS=BS+"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ";
-const BAQ="آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ";
-const SIYD="اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ";
-const TAHL="لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ";
-
-// m = صباح، e = مساء
-const me=(m)=>{const P=m?"أَصْبَحْنَا":"أَمْسَيْنَا",P2=m?"أَصْبَحَ":"أَمْسَى",Y=m?"هَذَا الْيَوْمِ":"هَذِهِ اللَّيْلَةِ";return [
-{t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n"+AK,c:1,n:"آية الكرسي — من قالها حين يُصبح أُجير من الجن حتى يُمسي، ومن قالها حين يُمسي أُجير حتى يُصبح."},
-{t:IKH,c:3,n:"سورة الإخلاص — من قالها مع المعوّذتين ثلاثاً كفته من كل شيء."},
-{t:FAL,c:3,n:"سورة الفلق"},
-{t:NAS,c:3,n:"سورة الناس"},
-...(m?[]:[{t:BAQ,c:1,n:"خواتيم سورة البقرة — من قرأهما في ليلة كفتاه."}]),
-{t:`${P} وَ${P2} الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، ${TAHL}، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ${Y} وَخَيْرَ مَا ${m?"بَعْدَهُ":"بَعْدَهَا"}، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي ${Y} وَشَرِّ مَا ${m?"بَعْدَهُ":"بَعْدَهَا"}، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`,c:1},
-{t:m?"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ":"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",c:1},
-{t:SIYD,c:1,n:"سيّد الاستغفار — من قاله موقناً به فمات من يومه أو ليلته دخل الجنة."},
-{t:`اللَّهُمَّ إِنِّي ${m?"أَصْبَحْتُ":"أَمْسَيْتُ"} أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ`,c:4},
-{t:`اللَّهُمَّ مَا ${P2} بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ`,c:1,n:"من قالها فقد أدّى شكر يومه أو ليلته."},
-{t:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ",c:3},
-{t:"حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",c:7,n:"من قالها كفاه الله ما أهمّه من أمر الدنيا والآخرة."},
-{t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",c:1},
-{t:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",c:1},
-{t:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ",c:3,n:"لم يضرّه شيء."},
-{t:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",c:3,n:"كان حقاً على الله أن يُرضيه يوم القيامة."},
-{t:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",c:1},
-{t:`${P} عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ`,c:1},
-...(m?[
-{t:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",c:1},
-{t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",c:3},
-{t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",c:1}
-]:[
-{t:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",c:1},
-{t:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",c:3,n:"لم يضرّه شيء تلك الليلة."}
-]),
-{t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",c:100,n:"حُطّت خطاياه وإن كانت مثل زبد البحر."},
-{t:TAHL,c:m?100:10,n:m?"كانت له عدل عشر رقاب، وكُتبت له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك.":"أو مائة مرة."},
-{t:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",c:100},
-{t:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",c:10,n:"من صلّى عليّ حين يُصبح عشراً وحين يُمسي عشراً أدركته شفاعتي يوم القيامة."}
-]};
-
-const C=[
-{id:"morning",n:"أذكار الصباح",s:"بعد الفجر حتى الشروق",d:me(1)},
-{id:"evening",n:"أذكار المساء",s:"بعد العصر حتى المغرب",d:me(0)},
-{id:"out",n:"الخروج من المنزل",s:"ودخوله",d:[
-{t:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",c:1,n:"عند الخروج — يُقال له: هُديت وكُفيت ووُقيت، وتنحّى عنه الشيطان."},
-{t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",c:1,n:"عند الخروج"},
-{t:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",c:1,n:"عند دخول المنزل، ثم يُسلّم على أهله."}]},
-{id:"sleep",n:"أذكار النوم",s:"قبل أن تنام",d:[
-{t:AK,c:1,n:"لا يزال عليك من الله حافظ ولا يقربك شيطان حتى تُصبح."},
-{t:IKH+"\n\n"+FAL+"\n\n"+NAS,c:3,n:"يجمع كفّيه وينفث فيهما ويقرأ، ثم يمسح بهما ما استطاع من جسده."},
-{t:BAQ,c:1,n:"من قرأهما في ليلة كفتاه."},
-{t:"بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",c:1},
-{t:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",c:3},
-{t:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",c:1},
-{t:"سُبْحَانَ اللَّهِ",c:33},{t:"الْحَمْدُ لِلَّهِ",c:33},{t:"اللَّهُ أَكْبَرُ",c:34},
-{t:"اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",c:1,n:"اجعلهنّ آخر ما تقول."}]},
-{id:"wake",n:"الاستيقاظ",s:"عند القيام من النوم",d:[
-{t:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",c:1},
-{t:"الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",c:1}]},
-{id:"prayer",n:"بعد الصلاة",s:"أذكار ما بعد السلام",d:[
-{t:"أَسْتَغْفِرُ اللَّهَ",c:3},
-{t:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",c:1},
-{t:TAHL+"، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",c:1},
-{t:"سُبْحَانَ اللَّهِ",c:33},{t:"الْحَمْدُ لِلَّهِ",c:33},{t:"اللَّهُ أَكْبَرُ",c:33},
-{t:TAHL,c:1,n:"تمام المائة — غُفرت خطاياه وإن كانت مثل زبد البحر."},
-{t:AK,c:1,n:"من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت."},
-{t:IKH+"\n\n"+FAL+"\n\n"+NAS,c:1,n:"بعد كل صلاة، وثلاثاً بعد الفجر والمغرب."},
-{t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",c:1}]},
-{id:"adhan",n:"الأذان",s:"عند سماع المؤذن",d:[
-{t:"يقول مثل ما يقول المؤذن، إلا في «حيّ على الصلاة» و«حيّ على الفلاح» فيقول:\nلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",c:1},
-{t:"أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا",c:1,n:"بعد تشهّد المؤذن — غُفر له ذنبه."},
-{t:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",c:1,n:"بعد الصلاة على النبي ﷺ — حلّت له شفاعته يوم القيامة."}]},
-{id:"mosque",n:"المسجد",s:"الدخول والخروج",d:[
-{t:"أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ",c:1,n:"عند دخول المسجد"},
-{t:"بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",c:1,n:"عند الدخول — يقدّم رجله اليمنى."},
-{t:"بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",c:1,n:"عند الخروج — يقدّم رجله اليسرى."}]},
-{id:"wudu",n:"الوضوء",s:"قبله وبعده",d:[
-{t:"بِسْمِ اللَّهِ",c:1,n:"قبل الوضوء"},
-{t:"أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",c:1,n:"بعد الوضوء — فُتحت له أبواب الجنة الثمانية."},
-{t:"اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",c:1},
-{t:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",c:1}]},
-{id:"toilet",n:"الخلاء",s:"الدخول والخروج",d:[
-{t:"بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",c:1,n:"قبل الدخول"},
-{t:"غُفْرَانَكَ",c:1,n:"بعد الخروج"}]},
-{id:"food",n:"الطعام واللباس",s:"قبل الأكل وبعده",d:[
-{t:"بِسْمِ اللَّهِ",c:1,n:"قبل الطعام"},
-{t:"بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",c:1,n:"إذا نسي التسمية في أوله"},
-{t:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",c:1,n:"بعد الفراغ — غُفر له ما تقدّم من ذنبه."},
-{t:"اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",c:1,n:"دعاء الضيف لصاحب الطعام"},
-{t:"الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",c:1,n:"عند لبس الثوب"}]},
-{id:"travel",n:"السفر والركوب",s:"الدابة والسيارة",d:[
-{t:"بِسْمِ اللَّهِ، الْحَمْدُ لِلَّهِ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ﴾، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",c:1,n:"دعاء الركوب"},
-{t:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ﴾، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",c:1,n:"دعاء السفر — وإذا رجع قالهنّ وزاد: آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ."}]},
-{id:"distress",n:"الهمّ والكرب",s:"عند الضيق والحزن",d:[
-{t:"لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",c:1},
-{t:"لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",c:1,n:"دعوة ذي النون — لم يدعُ بها مسلم في شيء قط إلا استجاب الله له."},
-{t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",c:1},
-{t:"اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَٰهَ إِلَّا أَنْتَ",c:1},
-{t:"اللَّهُ اللَّهُ رَبِّي لَا أُشْرِكُ بِهِ شَيْئًا",c:1}]},
-{id:"misc",n:"أدعية متفرقة",s:"المطر، العطاس، المجلس…",d:[
-{t:"اللَّهُمَّ صَيِّبًا نَافِعًا",c:1,n:"عند نزول المطر"},
-{t:"مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",c:1,n:"بعد نزول المطر"},
-{t:"الْحَمْدُ لِلَّهِ",c:1,n:"إذا عطس، ويقول له أخوه: يَرْحَمُكَ اللَّهُ، فيقول: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ."},
-{t:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",c:1,n:"كفارة المجلس"},
-{t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ",c:1,n:"عند هبوب الريح"},
-{t:"الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ، وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا",c:1,n:"عند رؤية مُبتلى (سرّاً)"},
-{t:"لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ",c:1,n:"عند عيادة المريض"}]}
-];
-
-/* ---------- state ---------- */
-const st=(()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}})();
-const today=new Date().toDateString();
-if(st.day!==today){st.day=today;st.p={};st.td=0;}
-st.fs=st.fs||24;st.vb=st.vb??1;st.th=st.th??"";st.tb=st.tb||0;st.tz=st.tz||0;st.tw=st.tw||0;st.tt=st.tt??33;st.td=st.td||0;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-const app=document.getElementById("app");
-const ar=n=>n.toLocaleString("ar-EG");
-const done=(c)=>(st.p[c.id]||[]).reduce((a,v,i)=>a+(v>=c.d[i].c?1:0),0);
-const applyUI=()=>{document.documentElement.style.setProperty("--fs",st.fs+"px");if(st.th)document.documentElement.dataset.mode=st.th;else delete document.documentElement.dataset.mode;};
-const buzz=(ms)=>{if(st.vb&&navigator.vibrate){try{navigator.vibrate(ms)}catch(e){}}};
-const toast=(m)=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1700)};
-const ico=(p)=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
-const IC={
-morning:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-evening:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-out:'<path d="M14 3H6v18h8M10 12h11m-3-3 3 3-3 3"/>',
-sleep:'<path d="M3 18v-6h18v6M3 15h18M7 12V9h5v3"/><path d="M15 3h4l-4 4h4"/>',
-wake:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l1.5 1.5M19 10l-1.5 1.5"/>',
-prayer:'<path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 4v3M10 20v-4h4v4"/>',
-adhan:'<path d="M8 21V9l4-5 4 5v12M6 21h12M10 13h4"/>',
-mosque:'<path d="M3 21h18M5 21v-8a7 7 0 0 1 14 0v8M12 3v3M9 21v-5a3 3 0 0 1 6 0v5"/>',
-wudu:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
-toilet:'<path d="M6 3h12v18H6zM14 12h.01"/>',
-food:'<path d="M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',
-travel:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v2m10-2v2M5 11h14"/>',
-distress:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
-misc:'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'};
-const CHEV='<path d="m15 6-6 6 6 6"/>';
-const ringSvg=(p,r,w,bg,fg)=>{const L=2*Math.PI*r,s=r+w;return `<svg viewBox="0 0 ${2*s} ${2*s}"><circle cx="${s}" cy="${s}" r="${r}" fill="none" stroke="${bg}" stroke-width="${w}"/><circle cx="${s}" cy="${s}" r="${r}" fill="none" stroke="${fg}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-p)}"/></svg>`};
-let hijri="";try{hijri=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
-
-function tabs(id){["home","tasbih","settings"].forEach(t=>document.getElementById("t-"+t).classList.toggle("on",(id||"home")===t||(t==="home"&&C.some(c=>c.id===id))))}
-
-/* ---------- home ---------- */
-function home(){
- const h=new Date().getHours(),m=h>=3&&h<14,c=C[m?0:1],d=done(c),pr=d/c.d.length;
- app.innerHTML=`<header class="hello"><div><small style="color:var(--acc);font-weight:700;font-size:14px">طُمأنينة</small><h1>السلام عليكم</h1><p>${hijri||new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})}</p></div></header>
- <section class="hero">
-  <svg class="art" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e0a96d" stroke-width=".8" opacity=".55">${[0,1,2,3,4].map(i=>`<circle cx="${m?250:240}" cy="${m?150:30}" r="${30+i*26}"/>`).join("")}</g>${m?'<circle cx="250" cy="150" r="22" fill="#f0c08a" opacity=".9"/>':'<circle cx="240" cy="30" r="14" fill="#f4ead2"/><circle cx="246" cy="26" r="12" fill="#3a1b4b"/>'}</svg>
-  <div><small>${m?"وقت الصباح":"وقت المساء"}</small><h2>${c.n}</h2><p>${d===c.d.length?"أتممتها اليوم، تقبّل الله":d?`بقي ${ar(c.d.length-d)} ذكراً`:`${ar(c.d.length)} ذكراً`}</p><button class="cta" data-go="${c.id}">${d?"تابع":"ابدأ الآن"}</button></div>
-  <div class="ring">${ringSvg(pr,48,8,"rgba(255,255,255,.15)","#e0a96d")}<b>${ar(Math.round(pr*100))}٪</b></div>
- </section>
- <div class="quick">${C.slice(0,6).map(x=>`<button data-go="${x.id}"><span>${ico(IC[x.id])}</span>${x.n.replace("أذكار ","")}</button>`).join("")}</div>
- <div class="sec">جميع الأذكار</div>
- <div class="list">${C.map(x=>{const dd=done(x);return `<button class="li" data-go="${x.id}"><span class="ic">${ico(IC[x.id])}</span><span class="t"><b>${x.n}</b><small>${x.s} · ${ar(x.d.length)} ذكر</small></span><span class="mini">${ringSvg(dd/x.d.length,13,4,"var(--line)","var(--acc)")}</span><span class="ch">${ico(CHEV)}</span></button>`}).join("")}</div>
- <p class="foot">المصدر: حصن المسلم وصحيح الأذكار · يُحفظ تقدّمك على هذا الجهاز ويبدأ من جديد كل يوم</p>`;
- window.scrollTo(0,0);
- app.onclick=(e)=>{const t=e.target.closest("[data-go]");if(t)location.hash=t.dataset.go};
-}
-
-/* ---------- reader ---------- */
-function reader(c){
- const p=st.p[c.id]=st.p[c.id]||c.d.map(()=>0);
- let cur=Math.max(0,p.findIndex((v,i)=>v<c.d[i].c));if(done(c)===c.d.length)cur=0;
- const N=c.d.length;
- app.innerHTML=`<div class="rd">
- <div class="rh"><button class="rb" data-go="" aria-label="رجوع">${ico('<path d="m9 6 6 6-6 6"/>')}</button><h3>${c.n}</h3><button class="rb" id="rs" aria-label="إعادة">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></div>
- <div class="steps" id="steps"></div>
- <div class="sl" id="sl">${c.d.map((x,i)=>`<section class="pg" id="p${i}"><div class="pc"><span class="no">${ar(i+1)} / ${ar(N)}</span><div class="tx">${x.t}</div>${x.n?`<div class="nt">${x.n}</div>`:""}</div></section>`).join("")}
- <section class="pg" id="p${N}"><div class="fin">تقبّل الله منك<br><small style="font-size:16px;color:var(--mute)">أتممت ${c.n}</small></div></section></div>
- <div class="ctl"><button class="rb" id="nx" aria-label="التالي">${ico('<path d="m15 6-6 6 6 6"/>')}</button>
- <button class="big" id="big"></button>
- <button class="rb" id="pv" aria-label="السابق">${ico('<path d="m9 6 6 6-6 6"/>')}</button></div></div>`;
- const sl=document.getElementById("sl"),big=document.getElementById("big");
- const paint=()=>{
-  document.getElementById("steps").innerHTML=c.d.map((x,i)=>`<i class="${p[i]>=x.c?"d":i===cur?"c":""}"></i>`).join("");
-  for(let i=0;i<N;i++)document.getElementById("p"+i).classList.toggle("done",p[i]>=c.d[i].c);
-  if(cur>=N){big.style.visibility="hidden";return}big.style.visibility="visible";
-  const x=c.d[cur],ok=p[cur]>=x.c;big.classList.toggle("ok",ok);
-  big.innerHTML=`${ringSvg(Math.min(p[cur]/x.c,1),48,4,"rgba(255,255,255,.18)",ok?"#3d1e4f":"#e0a96d")}<b>${ok?"✓":ar(x.c-p[cur])}</b><small>${ok?"تمّ":x.c>1?"متبقٍّ":"اضغط"}</small>`;
-  save();};
- const goTo=(i,sm=true)=>{cur=Math.max(0,Math.min(N,i));document.getElementById("p"+cur).scrollIntoView({behavior:sm?"smooth":"auto",inline:"center",block:"nearest"});paint();};
- let tm;sl.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);if(i!==cur){cur=i;paint()}},80)});
- const count=()=>{if(cur>=N)return;const x=c.d[cur];if(p[cur]>=x.c)return goTo(cur+1);p[cur]++;buzz(15);paint();
-  if(p[cur]>=x.c){buzz([30,40,30]);const i=cur;setTimeout(()=>{if(cur===i){const nx=p.findIndex((v,j)=>j>i&&v<c.d[j].c);goTo(nx>-1?nx:(done(c)===N?N:i+1))}},380);}};
- app.onclick=(e)=>{const t=e.target.closest("[data-go],#rs,#nx,#pv,#big,.pc");if(!t)return;
-  if(t.dataset.go!==undefined){location.hash=t.dataset.go;return}
-  if(t.id==="rs"){p.fill(0);goTo(0);toast("تمت إعادة التعيين");return}
-  if(t.id==="nx")return goTo(cur+1);if(t.id==="pv")return goTo(cur-1);
-  count();};
- requestAnimationFrame(()=>goTo(cur,false));
-}
-
-/* ---------- misbaha ---------- */
-const TS=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","لَا إِلَٰهَ إِلَّا اللَّهُ","أَسْتَغْفِرُ اللَّهَ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ"];
-function tasbih(){
- const R=150,G=34,step=(360-G)/32;
- const pos=[...Array(33)].map((_,k)=>{const a=(90+G/2+k*step)*Math.PI/180;return [R*Math.cos(a),R*Math.sin(a)]});
- app.innerHTML=`<div class="tb"><h3>المسبحة <button class="rb" id="rs" aria-label="تصفير">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></h3>
- <div class="pick">${TS.map((w,i)=>`<button data-w="${i}" class="${i===st.tw?"on":""}">${w}</button>`).join("")}</div>
- <div class="mb" id="mb" role="button" aria-label="اضغط للتسبيح"><svg viewBox="-190 -180 380 420">
-  <defs><radialGradient id="bp" cx=".35" cy=".3"><stop offset="0" stop-color="#a874c4"/><stop offset=".6" stop-color="#4f2766"/><stop offset="1" stop-color="#22102c"/></radialGradient>
-  <radialGradient id="bg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1d6"/><stop offset=".55" stop-color="#e0a96d"/><stop offset="1" stop-color="#94612b"/></radialGradient></defs>
-  <circle r="${R}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".5"/>
-  <path d="M-12 ${R+4} L0 ${R+40} L12 ${R+4}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".5"/>
-  ${pos.map(([x,y],k)=>`<circle class="bd" id="b${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k===10||k===21?12:10.5}" fill="url(#bp)"/>`).join("")}
-  <ellipse cx="0" cy="${R+52}" rx="11" ry="17" fill="url(#bg)"/>
-  <g stroke="#e0a96d" stroke-width="2" stroke-linecap="round">${[-8,-4,0,4,8].map(d=>`<path d="M${d/2} ${R+68} Q${d*1.6} ${R+92} ${d*2} ${R+112}"/>`).join("")}</g>
-  <text id="tn" y="8" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="68" fill="var(--ink)"></text>
-  <text id="tw" y="52" text-anchor="middle" font-family="Amiri" font-size="22" fill="var(--pri2)"></text>
-  <text id="tr" y="-58" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="14" fill="var(--mute)"></text>
- </svg></div>
- <div class="tg">${[33,99,100,0].map(v=>`<button data-t="${v}" class="${st.tt===v?"on":""}">${v?ar(v):"∞"}</button>`).join("")}</div>
- <div class="stat"><span><b id="sd">${ar(st.td)}</b>اليوم</span><span><b id="sz">${ar(st.tz)}</b>المجموع</span></div></div>`;
- window.scrollTo(0,0);
- const paint=(hit)=>{const n=st.tb,f=n===0?0:(n%33||33);
-  for(let k=0;k<33;k++){const b=document.getElementById("b"+k);b.setAttribute("fill",k<f?"url(#bg)":"url(#bp)");b.classList.remove("hit")}
-  if(hit&&f){const b=document.getElementById("b"+(f-1));void b.getBBox();b.classList.add("hit")}
-  document.getElementById("tn").textContent=ar(n);document.getElementById("tw").textContent=TS[st.tw];
-  document.getElementById("tr").textContent=st.tt?`من ${ar(st.tt)}`:`الدورة ${ar(Math.floor(Math.max(n-1,0)/33)+1)}`;
-  document.getElementById("sd").textContent=ar(st.td);document.getElementById("sz").textContent=ar(st.tz);save();};
- paint();
- app.onclick=(e)=>{const t=e.target.closest("[data-w],[data-t],#rs,#mb");if(!t)return;
-  if(t.dataset.w!==undefined){st.tw=+t.dataset.w;st.tb=0;save();return tasbih()}
-  if(t.dataset.t!==undefined){st.tt=+t.dataset.t;st.tb=0;save();return tasbih()}
-  if(t.id==="rs"){st.tb=0;return paint()}
-  if(st.tt&&st.tb>=st.tt)st.tb=0;
-  st.tb++;st.tz++;st.td++;
-  if(st.tt&&st.tb===st.tt){buzz([60,60,60]);toast("اكتمل العدد ✓")}else buzz(st.tb%33===0?[40,50,40]:12);
-  paint(true);};
-}
-
-/* ---------- settings ---------- */
-function settings(){
- const r=()=>{app.innerHTML=`<div class="set"><h1>الإعدادات</h1>
- <div class="list">
- <div class="row"><span>حجم الخط</span><div class="b"><button data-fs="-">أ−</button><button data-fs="+">أ+</button></div></div>
- <div class="row"><span>المظهر</span><div class="b">${[["","تلقائي"],["light","فاتح"],["dark","داكن"]].map(([v,l])=>`<button data-th="${v}" class="${st.th===v?"on":""}">${l}</button>`).join("")}</div></div>
- <div class="row"><span>الاهتزاز</span><div class="b"><button data-vb="1" class="${st.vb?"on":""}">تشغيل</button><button data-vb="0" class="${st.vb?"":"on"}">إيقاف</button></div></div>
- <div class="row"><span>مسح تقدّم اليوم</span><div class="b"><button id="rsAll">مسح</button></div></div></div>
- <div class="list prev">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
- <p class="foot">طُمأنينة · الإصدار ١٫٠</p></div>`;};
- r();window.scrollTo(0,0);
- app.onclick=(e)=>{const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.fs)st.fs=Math.min(40,Math.max(18,st.fs+(t.dataset.fs==="+"?2:-2)));
-  if(t.dataset.th!==undefined)st.th=t.dataset.th;
-  if(t.dataset.vb!==undefined)st.vb=+t.dataset.vb;
-  if(t.id==="rsAll"){st.p={};toast("تم مسح تقدّم اليوم")}
-  save();applyUI();r();};
-}
-
-function route(){const id=location.hash.slice(1),c=C.find(x=>x.id===id);tabs(id);document.body.classList.toggle("full",!!c);
- if(c)return reader(c);if(id==="tasbih")return tasbih();if(id==="settings")return settings();home();}
-addEventListener("hashchange",route);
-document.querySelector(".tabs").onclick=(e)=>{const t=e.target.closest("[data-tab]");if(!t)return;
- if(t.dataset.tab)location.hash=t.dataset.tab;else{history.replaceState(null,"",location.pathname+location.search);route()}};
-applyUI();route();
-}
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#3d1e4f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="طُمأنينة" />
+    <link rel="apple-touch-icon" href="images/icon.png" />
+    <link rel="icon" type="image/png" href="images/icon.png" />
+    <title>طُمأنينة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <nav class="tabs">
+      <div class="w">
+        <button data-tab="" id="t-home">
+          <svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg
+          >الرئيسية
+        </button>
+        <button data-tab="tasbih" class="mid" id="t-tasbih" aria-label="المسبحة">
+          <svg class="i" viewBox="0 0 24 24">
+            <circle cx="12" cy="10" r="6" />
+            <circle cx="12" cy="4" r="1.6" fill="currentColor" />
+            <circle cx="6" cy="10" r="1.6" fill="currentColor" />
+            <circle cx="18" cy="10" r="1.6" fill="currentColor" />
+            <path d="M12 16v3m-2 3 2-3 2 3" />
+          </svg>
+        </button>
+        <button data-tab="settings" id="t-settings">
+          <svg class="i" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></svg
+          >الإعدادات
+        </button>
+      </div>
+    </nav>
+    <div class="toast" id="toast"></div>
+    <script src="js/adhkar-data.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/reader.js"></script>
+    <script src="js/tasbih.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/router.js"></script>
+  </body>
 </html>
