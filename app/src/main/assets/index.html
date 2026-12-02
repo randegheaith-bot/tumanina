@@ -23,23 +23,27 @@
     <nav class="tabs">
       <div class="w">
         <button data-tab="" id="t-home">
-          <svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg
-          >الرئيسية
+          <span class="pill"
+            ><svg class="i" viewBox="0 0 24 24">
+              <path d="M3.5 10.5 12 3.8l8.5 6.7" />
+              <path
+                d="M5.5 9v9.5a1.5 1.5 0 0 0 1.5 1.5h3.5v-5.5h3V20H17a1.5 1.5 0 0 0 1.5-1.5V9"
+              /></svg
+          ></span>
+          <em>الرئيسية</em>
         </button>
-        <button data-tab="tasbih" class="mid" id="t-tasbih" aria-label="المسبحة">
-          <svg class="i" viewBox="0 0 24 24">
-            <circle cx="12" cy="10" r="6" />
-            <circle cx="12" cy="4" r="1.6" fill="currentColor" />
-            <circle cx="6" cy="10" r="1.6" fill="currentColor" />
-            <circle cx="18" cy="10" r="1.6" fill="currentColor" />
-            <path d="M12 16v3m-2 3 2-3 2 3" />
-          </svg>
+        <button data-tab="tasbih" class="mid" id="t-tasbih">
+          <span class="orb"><img src="images/tiles/tasbih.png" alt="" /></span>
+          <em>المسبحة</em>
         </button>
         <button data-tab="settings" id="t-settings">
-          <svg class="i" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" /></svg
-          >الإعدادات
+          <span class="pill"
+            ><svg class="i" viewBox="0 0 24 24">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+              <circle cx="15" cy="7" r="2.2" />
+              <circle cx="9" cy="17" r="2.2" /></svg
+          ></span>
+          <em>الإعدادات</em>
         </button>
       </div>
     </nav>
@@ -51,6 +55,7 @@
     <script src="js/tasbih.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/progress.js"></script>
+    <script src="js/more.js"></script>
     <script src="js/router.js"></script>
   </body>
 </html>

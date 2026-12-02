@@ -12,6 +12,7 @@ function route() {
   if (id === "tasbih") return tasbih();
   if (id === "settings") return settings();
   if (id === "progress") return progress();
+  if (id === "more") return more();
   home();
 }
 addEventListener("hashchange", route);

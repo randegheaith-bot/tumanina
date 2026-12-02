@@ -104,14 +104,23 @@ const ringSvg = (p, r, w, bg, fg) => {
     s = r + w;
   return `<svg viewBox="0 0 ${2 * s} ${2 * s}"><circle cx="${s}" cy="${s}" r="${r}" fill="none" stroke="${bg}" stroke-width="${w}"/><circle cx="${s}" cy="${s}" r="${r}" fill="none" stroke="${fg}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - p)}"/></svg>`;
 };
-let hijri = "";
+// التاريخ الهجري (تقويم أم القرى) ورقم اليوم الهجري
+let hijri = "",
+  hijriDay = 0;
 try {
-  hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+  const now = new Date();
+  hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
     day: "numeric",
     month: "long",
     year: "numeric",
-  }).format(new Date());
+  }).format(now);
+  hijriDay = +new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
+    day: "numeric",
+  }).format(now);
 } catch (e) {}
+
+// الأيام البيض: ١٣ و١٤ و١٥ من كل شهر هجري
+const isWhiteDay = () => hijriDay >= 13 && hijriDay <= 15;
 
 function tabs(id) {
   ["home", "tasbih", "settings"].forEach((t) =>
@@ -119,7 +128,8 @@ function tabs(id) {
       .getElementById("t-" + t)
       .classList.toggle(
         "on",
-        (id || "home") === t || (t === "home" && (C.some((c) => c.id === id) || id === "progress")),
+        (id || "home") === t ||
+          (t === "home" && (C.some((c) => c.id === id) || id === "progress" || id === "more")),
       ),
   );
 }
