@@ -129,7 +129,7 @@ function tabs(id) {
       .classList.toggle(
         "on",
         (id || "home") === t ||
-          (t === "home" && (C.some((c) => c.id === id) || id === "progress" || id === "more")),
+          (t === "home" && (C.some((c) => c.id === id) || id === "progress" || id === "more" || id === "book")),
       ),
   );
 }

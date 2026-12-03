@@ -11,8 +11,8 @@ android {
         applicationId = "com.tumanina.app"
         minSdk = 24          // أندرويد 7 فما فوق
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     buildTypes {

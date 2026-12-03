@@ -53,6 +53,12 @@ function home() {
     <button class="cta" data-go="${c.id}">${d === c.d.length ? "مراجعة" : d ? "تابع" : "ابدأ"}</button>
   </section>
 
+  <button class="bk-card" data-go="book">
+    <img src="images/tiles/book.png" alt="">
+    <span class="t"><small>كتاب كامل</small><b>صحيح الأذكار</b><span>${ar(C.filter((x) => x.book).length)} باباً من الأذكار الصحيحة</span></span>
+    <span class="ch">${ico(CHEV)}</span>
+  </button>
+
   <div class="sec"><span>الأقسام</span></div>
   <div class="tiles">
     ${TILES.map((t) => {

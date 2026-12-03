@@ -13,6 +13,7 @@ function route() {
   if (id === "settings") return settings();
   if (id === "progress") return progress();
   if (id === "more") return more();
+  if (id === "book") return book();
   home();
 }
 addEventListener("hashchange", route);

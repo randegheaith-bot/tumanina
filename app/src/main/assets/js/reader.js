@@ -12,9 +12,9 @@ function reader(c) {
   if (done(c) === c.d.length) cur = 0;
   const N = c.d.length;
   app.innerHTML = `<div class="rd">
- <div class="rh"><button class="rb" data-go="" aria-label="رجوع">${ico('<path d="m9 6 6 6-6 6"/>')}</button><h3>${c.n}</h3><button class="rb" id="rs" aria-label="إعادة">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></div>
+ <div class="rh"><button class="rb" data-go="${c.book ? "book" : ""}" aria-label="رجوع">${ico('<path d="m9 6 6 6-6 6"/>')}</button><h3>${c.n}</h3><button class="rb" id="rs" aria-label="إعادة">${ico('<path d="M4 4v6h6"/><path d="M4 10a8 8 0 1 1 2 6"/>')}</button></div>
  <div class="steps" id="steps"></div>
- <div class="sl" id="sl">${c.d.map((x, i) => `<section class="pg" id="p${i}"><div class="pc"><span class="no">${ar(i + 1)} / ${ar(N)}</span><div class="tx">${x.t}</div>${x.n ? `<div class="nt">${x.n}</div>` : ""}</div></section>`).join("")}
+ <div class="sl" id="sl">${c.d.map((x, i) => `<section class="pg" id="p${i}"><div class="pc"><span class="no">${ar(i + 1)} / ${ar(N)}</span><div class="tx">${x.t}</div>${x.n ? `<div class="nt">${x.n}</div>` : ""}${x.r || c.r ? `<div class="src">${x.r || c.r}</div>` : ""}</div></section>`).join("")}
  <section class="pg" id="p${N}"><div class="fin">تقبّل الله منك<br><small style="font-size:16px;color:var(--mute)">أتممت ${c.n}</small></div></section></div>
  <div class="ctl"><button class="rb" id="nx" aria-label="التالي">${ico('<path d="m15 6-6 6 6 6"/>')}</button>
  <button class="big" id="big"></button>
